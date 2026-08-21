@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart' as mlkit;
+import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart'
+    as mlkit;
+
 import '../../domain/entities/pose_landmark_entity.dart';
 
 class SkeletonPainter extends CustomPainter {

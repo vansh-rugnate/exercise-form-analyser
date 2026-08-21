@@ -4,15 +4,23 @@ import 'package:exercise_form_analyser/domain/entities/pose_landmark_entity.dart
 import 'package:exercise_form_analyser/presentation/painters/skeleton_painter.dart';
 
 void main() {
-  testWidgets('SkeletonPainter renders custom canvas correctly', (WidgetTester tester) async {
+  testWidgets('SkeletonPainter renders custom canvas correctly', (
+    WidgetTester tester,
+  ) async {
     final landmarks = [
       const PoseLandmarkEntity(
         type: PoseLandmarkType.leftShoulder,
-        x: 100, y: 100, z: 0, likelihood: 0.9,
+        x: 100,
+        y: 100,
+        z: 0,
+        likelihood: 0.9,
       ),
       const PoseLandmarkEntity(
         type: PoseLandmarkType.leftElbow,
-        x: 100, y: 200, z: 0, likelihood: 0.9,
+        x: 100,
+        y: 200,
+        z: 0,
+        likelihood: 0.9,
       ),
     ];
 

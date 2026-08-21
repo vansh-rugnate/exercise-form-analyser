@@ -4,17 +4,13 @@ class FeedbackBanner extends StatelessWidget {
   final String? feedback;
   final String phase;
 
-  const FeedbackBanner({
-    super.key,
-    this.feedback,
-    required this.phase,
-  });
+  const FeedbackBanner({super.key, this.feedback, required this.phase});
 
   @override
   Widget build(BuildContext context) {
     final bool hasError = feedback != null && feedback != 'Good Form';
-    final Color backgroundColor = hasError 
-        ? Colors.red.withValues(alpha: 0.85) 
+    final Color backgroundColor = hasError
+        ? Colors.red.withValues(alpha: 0.85)
         : Colors.green.withValues(alpha: 0.85);
 
     return Positioned(
@@ -33,11 +29,17 @@ class FeedbackBanner extends StatelessWidget {
           children: [
             Text(
               'Phase: $phase',
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             Text(
               feedback ?? 'Good Form',
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ],
         ),
