@@ -1,6 +1,7 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/services.dart';
-import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart' as mlkit;
+import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart'
+    as mlkit;
 
 import 'package:exercise_form_analyser/domain/entities/pose_landmark_entity.dart';
 
@@ -16,13 +17,14 @@ class PoseDetectorDatasourceImpl implements PoseDetectorDatasource {
   final mlkit.PoseDetector _poseDetector;
 
   PoseDetectorDatasourceImpl({mlkit.PoseDetector? poseDetector})
-      : _poseDetector = poseDetector ??
-            mlkit.PoseDetector(
-              options: mlkit.PoseDetectorOptions(
-                mode: mlkit.PoseDetectionMode.stream,
-                model: mlkit.PoseDetectionModel.base,
-              ),
-            );
+    : _poseDetector =
+          poseDetector ??
+          mlkit.PoseDetector(
+            options: mlkit.PoseDetectorOptions(
+              mode: mlkit.PoseDetectionMode.stream,
+              model: mlkit.PoseDetectionModel.base,
+            ),
+          );
 
   @override
   Future<List<PoseLandmarkEntity>> processImage(
