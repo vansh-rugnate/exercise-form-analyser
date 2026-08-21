@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:vector_math/vector_math_64.dart';
+
 import '../../core/math/angle_calculator.dart';
 import '../entities/pose_landmark_entity.dart';
 import '../strategies/exercise_strategy.dart';
@@ -8,10 +9,7 @@ class ProcessPoseResult {
   final double elbowAngle;
   final ExerciseState state;
 
-  ProcessPoseResult({
-    required this.elbowAngle,
-    required this.state,
-  });
+  ProcessPoseResult({required this.elbowAngle, required this.state});
 }
 
 class AnalyzePoseUseCase {
@@ -27,18 +25,11 @@ class AnalyzePoseUseCase {
       return null;
     }
 
-    final elbowAngle = AngleCalculator.calculate3DAngle(
-      shoulder,
-      elbow,
-      wrist,
-    );
+    final elbowAngle = AngleCalculator.calculate3DAngle(shoulder, elbow, wrist);
 
     final updatedState = strategy.processAngle(elbowAngle);
 
-    return ProcessPoseResult(
-      elbowAngle: elbowAngle,
-      state: updatedState,
-    );
+    return ProcessPoseResult(elbowAngle: elbowAngle, state: updatedState);
   }
 
   Vector3? _getVector(
