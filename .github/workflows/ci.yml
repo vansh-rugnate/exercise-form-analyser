@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: Checkout Source Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Flutter Engine
         uses: subosito/flutter-action@v2
@@ -37,7 +37,7 @@ jobs:
 
     steps:
       - name: Checkout Source Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Build Docker Test Image
         run: docker build -t exercise-app-tests .
