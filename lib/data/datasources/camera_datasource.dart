@@ -19,7 +19,8 @@ class CameraDatasourceImpl implements CameraDatasource {
       cameraDescription,
       ResolutionPreset.medium,
       enableAudio: false,
-      imageFormatGroup: ImageFormatGroup.bgra8888, // Optimal format for iOS ML Kit processing
+      imageFormatGroup:
+          ImageFormatGroup.bgra8888, // Optimal format for iOS ML Kit processing
     );
 
     await _controller!.initialize();
@@ -28,9 +29,11 @@ class CameraDatasourceImpl implements CameraDatasource {
   @override
   void startImageStream(Function(CameraImage image) onAvailable) {
     if (_controller == null || !_controller!.value.isInitialized) {
-      throw Exception('Camera must be initialised before starting image stream.');
+      throw Exception(
+        'Camera must be initialised before starting image stream.',
+      );
     }
-    
+
     if (_controller!.value.isStreamingImages) return;
 
     _controller!.startImageStream(onAvailable);
