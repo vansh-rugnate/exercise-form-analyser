@@ -4,10 +4,7 @@ class ExerciseState {
   final RepPhase currentPhase;
   final int repCount;
 
-  const ExerciseState({
-    required this.currentPhase,
-    required this.repCount,
-  });
+  const ExerciseState({required this.currentPhase, required this.repCount});
 
   @override
   bool operator ==(Object other) =>
@@ -23,10 +20,10 @@ class ExerciseState {
 
 abstract class ExerciseStrategy {
   String get name;
-  
+
   /// Processes a new joint angle measurement and returns the updated state.
   ExerciseState processAngle(double angle);
-  
+
   /// Resets repetition counts and resets to initial state.
   void reset();
 }

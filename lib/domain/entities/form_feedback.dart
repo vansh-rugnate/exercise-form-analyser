@@ -4,10 +4,7 @@ class FormFeedback {
   final FormErrorType errorType;
   final String message;
 
-  const FormFeedback({
-    required this.errorType,
-    required this.message,
-  });
+  const FormFeedback({required this.errorType, required this.message});
 
   static const FormFeedback none = FormFeedback(
     errorType: FormErrorType.none,

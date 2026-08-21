@@ -34,16 +34,19 @@ void main() {
       expect(feedback.errorType, FormErrorType.incompleteFlexion);
     });
 
-    test('ElbowDriftRule flags warning when elbow displacement exceeds threshold', () {
-      final feedback = driftRule.evaluate(
-        elbowAngle: 90.0,
-        currentPhase: RepPhase.concentric,
-        elbowDriftDistance: 0.25, // Exceeds 0.15 max drift
-      );
+    test(
+      'ElbowDriftRule flags warning when elbow displacement exceeds threshold',
+      () {
+        final feedback = driftRule.evaluate(
+          elbowAngle: 90.0,
+          currentPhase: RepPhase.concentric,
+          elbowDriftDistance: 0.25, // Exceeds 0.15 max drift
+        );
 
-      expect(feedback.errorType, FormErrorType.elbowDrift);
-      expect(feedback.message, 'Keep your elbows pinned to your side');
-    });
+        expect(feedback.errorType, FormErrorType.elbowDrift);
+        expect(feedback.message, 'Keep your elbows pinned to your side');
+      },
+    );
 
     test('All rules pass cleanly on perfect posture sequence', () {
       final feedback = driftRule.evaluate(

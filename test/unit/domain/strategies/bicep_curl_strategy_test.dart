@@ -23,18 +23,21 @@ void main() {
         expect(state.currentPhase, RepPhase.resting);
       });
 
-      test('Transitions from Resting to Concentric on or below 160° boundary', () {
-        strategy.processAngle(170.0);
-        final stateOnBoundary = strategy.processAngle(160.0);
+      test(
+        'Transitions from Resting to Concentric on or below 160° boundary',
+        () {
+          strategy.processAngle(170.0);
+          final stateOnBoundary = strategy.processAngle(160.0);
 
-        expect(stateOnBoundary.currentPhase, RepPhase.concentric);
+          expect(stateOnBoundary.currentPhase, RepPhase.concentric);
 
-        strategy = BicepCurlStrategy(); // Reset strategy state
-        strategy.processAngle(170.0);
-        final stateBelowBoundary = strategy.processAngle(159.9);
+          strategy = BicepCurlStrategy(); // Reset strategy state
+          strategy.processAngle(170.0);
+          final stateBelowBoundary = strategy.processAngle(159.9);
 
-        expect(stateBelowBoundary.currentPhase, RepPhase.concentric);
-      });
+          expect(stateBelowBoundary.currentPhase, RepPhase.concentric);
+        },
+      );
     });
 
     group('Peak Transition (45° Threshold)', () {
@@ -86,23 +89,30 @@ void main() {
       test('Completes a full rep cycle on boundary values and increments rep counter', () {
         strategy.processAngle(160.0); // Concentric trigger
         strategy.processAngle(100.0); // Mid-way flex
-        strategy.processAngle(45.0);  // Peak trigger
-        strategy.processAngle(45.1);  // Eccentric trigger
-        final finalState = strategy.processAngle(160.0); // Return to resting trigger
+        strategy.processAngle(45.0); // Peak trigger
+        strategy.processAngle(45.1); // Eccentric trigger
+        final finalState = strategy.processAngle(
+          160.0,
+        ); // Return to resting trigger
 
         expect(finalState.currentPhase, RepPhase.resting);
         expect(finalState.repCount, 1);
       });
 
-      test('Does not increment rep count if Peak phase threshold was not reached', () {
-        strategy.processAngle(170.0); // Resting
-        strategy.processAngle(100.0); // Concentric
-        strategy.processAngle(45.1);  // Lowest angle reached (missed peak by 0.1°)
-        strategy.processAngle(100.0); // Lowering early
-        final state = strategy.processAngle(160.0); // Return to resting
+      test(
+        'Does not increment rep count if Peak phase threshold was not reached',
+        () {
+          strategy.processAngle(170.0); // Resting
+          strategy.processAngle(100.0); // Concentric
+          strategy.processAngle(
+            45.1,
+          ); // Lowest angle reached (missed peak by 0.1°)
+          strategy.processAngle(100.0); // Lowering early
+          final state = strategy.processAngle(160.0); // Return to resting
 
-        expect(state.repCount, 0);
-      });
+          expect(state.repCount, 0);
+        },
+      );
     });
   });
 }

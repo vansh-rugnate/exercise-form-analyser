@@ -6,6 +6,7 @@ abstract class FormRule {
   FormFeedback evaluate({
     required double elbowAngle,
     required RepPhase currentPhase,
-    double? elbowDriftDistance, // X/Z displacement of elbow relative to shoulder
+    double?
+    elbowDriftDistance, // X/Z displacement of elbow relative to shoulder
   });
 }

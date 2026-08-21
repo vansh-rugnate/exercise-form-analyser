@@ -9,10 +9,8 @@ class BicepCurlStrategy implements ExerciseStrategy {
   int _repCount = 0;
   bool _reachedPeak = false;
 
-  ExerciseState get currentState => ExerciseState(
-        currentPhase: _currentPhase,
-        repCount: _repCount,
-      );
+  ExerciseState get currentState =>
+      ExerciseState(currentPhase: _currentPhase, repCount: _repCount);
 
   @override
   ExerciseState processAngle(double angle) {

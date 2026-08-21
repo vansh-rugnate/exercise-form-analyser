@@ -14,7 +14,8 @@ class IncompleteExtensionRule implements FormRule {
     required RepPhase currentPhase,
     double? elbowDriftDistance,
   }) {
-    if (currentPhase == RepPhase.resting && elbowAngle < minExtensionThreshold) {
+    if (currentPhase == RepPhase.resting &&
+        elbowAngle < minExtensionThreshold) {
       return const FormFeedback(
         errorType: FormErrorType.incompleteExtension,
         message: 'Fully extend your arm at the bottom',
@@ -36,7 +37,8 @@ class IncompleteFlexionRule implements FormRule {
     required RepPhase currentPhase,
     double? elbowDriftDistance,
   }) {
-    if (currentPhase == RepPhase.concentric && elbowAngle > maxFlexionThreshold) {
+    if (currentPhase == RepPhase.concentric &&
+        elbowAngle > maxFlexionThreshold) {
       // Checked dynamically or upon transition state
       return const FormFeedback(
         errorType: FormErrorType.incompleteFlexion,
@@ -51,7 +53,9 @@ class IncompleteFlexionRule implements FormRule {
 class ElbowDriftRule implements FormRule {
   final double maxAllowedDrift;
 
-  const ElbowDriftRule({this.maxAllowedDrift = 0.15}); // Metric spatial offset threshold
+  const ElbowDriftRule({
+    this.maxAllowedDrift = 0.15,
+  }); // Metric spatial offset threshold
 
   @override
   FormFeedback evaluate({
