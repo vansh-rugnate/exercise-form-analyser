@@ -1,8 +1,10 @@
 import 'dart:async';
+
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart' as mlkit;
+import 'package:google_mlkit_pose_detection/google_mlkit_pose_detection.dart'
+    as mlkit;
 
 import '../../domain/entities/pose_landmark_entity.dart';
 import '../../domain/strategies/bicep_curl_strategy.dart';
@@ -64,9 +66,13 @@ class _CameraViewScreenState extends State<CameraViewScreen> {
 
     try {
       final camera = widget.cameras.first;
-      final imageRotation = mlkit.InputImageRotationValue.fromRawValue(camera.sensorOrientation) ??
+      final imageRotation =
+          mlkit.InputImageRotationValue.fromRawValue(
+            camera.sensorOrientation,
+          ) ??
           mlkit.InputImageRotation.rotation0deg;
-      final inputImageFormat = mlkit.InputImageFormatValue.fromRawValue(image.format.raw) ??
+      final inputImageFormat =
+          mlkit.InputImageFormatValue.fromRawValue(image.format.raw) ??
           mlkit.InputImageFormat.nv21;
 
       final inputImageData = mlkit.InputImageMetadata(
@@ -99,9 +105,9 @@ class _CameraViewScreenState extends State<CameraViewScreen> {
         });
 
         context.read<ExerciseCubit>().processFrame(
-              landmarks: landmarks,
-              strategy: _strategy,
-            );
+          landmarks: landmarks,
+          strategy: _strategy,
+        );
       }
     } catch (e) {
       debugPrint('Error processing frame: $e');
@@ -165,11 +171,18 @@ class _CameraViewScreenState extends State<CameraViewScreen> {
                 bottom: 40,
                 left: 20,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 8,
+                    horizontal: 16,
+                  ),
                   color: Colors.black87,
                   child: Text(
                     'Reps: ${state.repCount}  |  Angle: ${state.currentAngle.toStringAsFixed(1)}°',
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
