@@ -25,9 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Container(
           color: Colors.black,
           alignment: Alignment.center,
-          padding: EdgeInsets.only(
-            top: MediaQuery.of(context).padding.top,
-          ),
+          padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
           child: Text(
             'FormFirst',
             style: GoogleFonts.montserrat(
@@ -128,18 +126,9 @@ class _HomeScreenState extends State<HomeScreen> {
           unselectedItemColor: Colors.white54,
           type: BottomNavigationBarType.fixed,
           items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.add),
-              label: '',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person),
-              label: 'Profile',
-            ),
+            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+            BottomNavigationBarItem(icon: Icon(Icons.add), label: ''),
+            BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
           ],
         ),
       ),
