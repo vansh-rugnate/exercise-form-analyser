@@ -16,7 +16,7 @@ class FeedbackBanner extends StatelessWidget {
     return Positioned(
       top: 50,
       left: 20,
-      right: 20,
+      right: 70, // Increased right offset to avoid overlapping the 'X' back button
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
