@@ -168,6 +168,25 @@ class _CameraViewScreenState extends State<CameraViewScreen> {
                 feedback: state.formFeedback,
               ),
               Positioned(
+                top: 50,
+                right: 20,
+                child: GestureDetector(
+                  onTap: () => Navigator.of(context).pop(),
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: const BoxDecoration(
+                      color: Colors.black54,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.close,
+                      color: Colors.white,
+                      size: 24,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
                 bottom: 40,
                 left: 20,
                 child: Container(
