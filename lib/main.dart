@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'presentation/controllers/exercise_cubit.dart';
-import 'presentation/screens/camera_view_screen.dart';
+import 'presentation/screens/home_screen.dart';
 
 List<CameraDescription> _cameras = [];
 
@@ -30,11 +30,11 @@ class ExerciseFormAnalyserApp extends StatelessWidget {
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
             seedColor: Colors.deepPurple,
-            brightness: Brightness.dark,
+            brightness: Brightness.light,
           ),
           useMaterial3: true,
         ),
-        home: CameraViewScreen(cameras: _cameras),
+        home: HomeScreen(cameras: _cameras),
       ),
     );
   }
